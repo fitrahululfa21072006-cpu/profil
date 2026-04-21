@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Profesional - Fitrahul Ulfa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Pengaturan Asas - Tampilan Baru */
+        :root {
+            --primary-color: #b5506a;
+            --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #f4e8eb 100%); /* Gradasi warna soft yang elegan */
+            --text-color: #2c3e50; /* Warna teks sedikit diubah agar kontras lebih baik */
+            --nav-bg: rgba(255, 255, 255, 0.85); /* Transparan untuk efek kaca */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--bg-gradient); /* Menggunakan gradient sebagai background */
+            background-attachment: fixed;
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow: hidden; /* Mengelakkan scroll ke bawah */
+        }
+
+        /* Menu Atas */
+        nav {
+            background-color: var(--nav-bg);
+            backdrop-filter: blur(10px); /* Efek blur modern ala web kekinian */
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Bayangan lebih halus */
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 15px 0;
+            gap: 20px;
+        }
+
+        .nav-container button {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 16px;
+            font-weight: 500;
+            padding: 5px 10px;
+            cursor: pointer;
+            transition: color 0.3s;
+            font-family: inherit;
+        }
+
+        .nav-container button:hover, .nav-container button.active-nav {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .top-bar {
+            height: 15px;
+            background-color: var(--primary-color);
+            width: 100%;
+            position: fixed;
+            top: 0;
+            z-index: 1001;
+        }
+
+        /* Struktur Konten */
+        .content-wrapper {
+            margin-top: 80px;
+            height: calc(100vh - 140px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        section {
+            display: none;
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+            text-align: center;
+            animation: fadeIn 0.4s ease-in-out;
+            max-height: 100%;
+            overflow-y: auto;
+        }
+
+        section.active-section {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 10px auto 0 auto;
+        }
+
+        /* Foto Profil */
+        .profile-pic {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+        }
+
+        h1 { font-size: 3em; margin: 10px 0; color: var(--text-color); }
+        .subtitle { font-size: 1.2em; color: #666; margin-bottom: 30px; }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            width: 100%;
+            text-align: left;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Styling Kotak Biodata */
+        .biodata-box {
+            background-color: #fffafb;
+            border: 2px solid #f0d8df;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            text-align: left;
+        }
+        .biodata-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .biodata-box li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #e6c5ce;
+            font-size: 1.05em;
+        }
+        .biodata-box li:last-child {
+            border-bottom: none;
+        }
+        .biodata-box strong {
+            display: inline-block;
+            width: 160px;
+            color: var(--primary-color);
+        }
+        
+        .map-container {
+            margin-top: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid #f0d8df;
+        }
+
+        /* Styling BARU untuk Map Pendidikan (Lebih Rapi & Proporsional) */
+        .school-map-wrapper {
+            margin-top: 10px;
+            margin-bottom: 30px; /* Jarak ke sekolah berikutnya */
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid #f0d8df;
+            height: 140px; /* Sangat ramping agar tidak memakan layar */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.03);
+        }
+        .school-map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Styling untuk Fitur Skill */
+        .skill-bar-container { margin-bottom: 15px; }
+        .skill-info { display: flex; justify-content: space-between; margin-bottom: 5px; font-weight: bold; color: var(--text-color); }
+        .progress-bg { background-color: #e0e0e0; border-radius: 10px; height: 12px; width: 100%; overflow: hidden; }
+        .progress-fill { background-color: var(--primary-color); height: 100%; border-radius: 10px; transition: width 1s ease-in-out; }
+
+        /* Butang Navigasi & Tautan */
+        .btn-container { display: flex; justify-content: center; gap: 15px; margin-top: 30px; padding-bottom: 20px; }
+        .btn { background-color: var(--primary-color); color: white; padding: 10px 25px; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; transition: background 0.3s; font-size: 16px; }
+        .btn-link { display: inline-block; margin-top: 15px; text-decoration: none; }
+        .btn:hover { background-color: #943d54; }
+
+        /* Link Kontak Clickable */
+        .contact-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .contact-link:hover {
+            color: #943d54;
+            text-decoration: underline;
+        }
+        .contact-item {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        footer { text-align: center; padding: 10px; background-color: #333; color: white; position: fixed; bottom: 0; width: 100%; }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar"></div>
+
+    <nav>
+        <div class="nav-container">
+            <button onclick="goToSection(0)" class="nav-btn active-nav">Beranda</button>
+            <button onclick="goToSection(1)" class="nav-btn">Tentang Saya</button>
+            <button onclick="goToSection(2)" class="nav-btn">Pendidikan</button>
+            <button onclick="goToSection(3)" class="nav-btn">Keahlian</button>
+            <button onclick="goToSection(4)" class="nav-btn">Karya</button>
+            <button onclick="goToSection(5)" class="nav-btn">Kontak</button>
+        </div>
+    </nav>
+
+    <div class="content-wrapper">
+        
+        <section id="sec-0" class="active-section">
+            <div class="profile-container">
+               <img src="c:\Users\Asus ROG\Downloads\WhatsApp Image 2026-04-20 at 09.34.11.jpeg" alt="Foto Profil" class="profile-pic">
+            </div>
+            
+            <h1>Fitrahul Ulfa</h1>
+            <p class="subtitle">Universitas Jabal Ghafur · Pidie, Aceh</p>
+            <p>Selamat datang di halaman portofolio profesional saya. Jelajahi karya dan keahlian yang telah saya bangun.</p>
+            
+            <div class="btn-container">
+                <button class="btn" onclick="nextSection()">Seterusnya ➔</button>
+            </div>
+        </section>
+
+        <section id="sec-1">
+            <h2>Tentang Saya</h2>
+            <div class="card">
+                <p>Fitrahul Ulfa merupakan individu yang memiliki semangat belajar tinggi dan komitmen kuat dalam mengembangkan potensi diri. Saat ini menempuh pendidikan Strata 1 (S1) jurusan Teknik Komputer di Universitas Jabal Ghafur. Melalui bidang ini, Fitrahul mengasah kemampuan dalam teknologi, pemrograman, serta pemecahan masalah berbasis sistem komputer.</p>
+                
+                <div class="biodata-box">
+                    <ul>
+                        <li><strong><i class="fas fa-user"></i> Nama Lengkap:</strong> Fitrahul Ulfa</li>
+                        <li><strong><i class="fas fa-calendar-alt"></i> Tempat, Tgl Lahir:</strong> Pidie, 21 Juli 2006</li>
+                        <li><strong><i class="fas fa-graduation-cap"></i> Pendidikan:</strong> S1 Teknik Komputer, Universitas Jabal Ghafur</li>
+                        <li><strong><i class="fas fa-map-marker-alt"></i> Alamat:</strong> Busu Peureulak, Mutiara, Pidie, Nanggroe Aceh Darussalam</li>
+                    </ul>
+                    
+                    <div class="map-container">
+                        <iframe src="https://maps.google.com/maps?q=Busu+Peureulak,+Mutiara,+Pidie,+Aceh&t=&z=14&ie=UTF8&iwloc=&output=embed" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+            </div>
+            <div class="btn-container">
+                <button class="btn" onclick="prevSection()">🡠 Sebelumnya</button>
+                <button class="btn" onclick="nextSection()">Seterusnya ➔</button>
+            </div>
+        </section>
+
+        <section id="sec-2">
+            <h2>Riwayat Pendidikan</h2>
+            <div class="card">
+                
+                <h3><i class="fas fa-school" style="color: var(--primary-color); margin-right: 8px;"></i>SD MNS PEUREULAK</h3>
+                <p style="color: gray; margin-top: -15px; margin-bottom: 5px; font-weight: 500;">2012 - 2018</p>
+                <p style="margin-bottom: 10px; font-size: 0.95em; color: #555;">Tempat saya menempuh pendidikan dasar, di mana saya mulai membangun karakter disiplin, rasa ingin tahu yang tinggi, dan mempelajari fondasi awal ilmu pengetahuan.</p>
+                <div class="school-map-wrapper">
+                    <iframe src="https://maps.google.com/maps?q=MNS+Peureulak,+Pidie,+Aceh&t=&z=14&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+
+                <h3><i class="fas fa-school" style="color: var(--primary-color); margin-right: 8px;"></i>SMPN 1 SAKTI</h3>
+                <p style="color: gray; margin-top: -15px; margin-bottom: 5px; font-weight: 500;">2018 - 2021</p>
+                <p style="margin-bottom: 10px; font-size: 0.95em; color: #555;">Masa pendidikan menengah pertama tempat saya mulai aktif bersosialisasi dan menemukan minat awal terhadap dunia teknologi serta perkembangan informasi.</p>
+                <div class="school-map-wrapper">
+                    <iframe src="https://maps.google.com/maps?q=SMPN+1+Sakti,+Pidie,+Aceh&t=&z=14&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+
+                <h3><i class="fas fa-school" style="color: var(--primary-color); margin-right: 8px;"></i>SMKS 1 SAKTI</h3>
+                <p style="color: gray; margin-top: -15px; margin-bottom: 5px; font-weight: 500;">2021 - 2024</p>
+                <p style="margin-bottom: 10px; font-size: 0.95em; color: #555;">Sekolah Menengah Kejuruan menjadi tempat saya mulai fokus mengasah keterampilan teknis dan praktis di bidang tata busana. Di sinilah dasar-dasar pemahaman saya mengenai desain, pola, teknik menjahit, serta kreativitas dalam menciptakan busana mulai terbentuk secara solid.</p>
+                <div class="school-map-wrapper">
+                    <iframe src="https://maps.google.com/maps?q=SMKN+1+Sakti,+Pidie,+Aceh&t=&z=14&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+
+                <h3><i class="fas fa-university" style="color: var(--primary-color); margin-right: 8px;"></i>Universitas Jabal Ghafur</h3>
+                <p style="color: gray; margin-top: -15px; margin-bottom: 5px; font-weight: 500;">2024 - Sekarang</p>
+                <p style="margin-bottom: 10px; font-size: 0.95em; color: #555;">Saat ini menempuh pendidikan S1 program studi Teknik Komputer. Berfokus pada pengembangan perangkat lunak (web development), pengelolaan database, serta pemecahan masalah algoritma untuk menciptakan solusi digital modern.</p>
+                <div class="school-map-wrapper">
+                    <iframe src="https://maps.google.com/maps?q=Universitas+Jabal+Ghafur,+Gle+Gapui,+Pidie&t=&z=14&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+
+            </div>
+            <div class="btn-container">
+                <button class="btn" onclick="prevSection()">🡠 Sebelumnya</button>
+                <button class="btn" onclick="nextSection()">Seterusnya ➔</button>
+            </div>
+        </section>
+
+        <section id="sec-3">
+            <h2>Keahlian Saya</h2>
+            <div class="card">
+                <p style="margin-bottom: 10px; color: #666;"><strong><i class="fas fa-laptop-code" style="color: var(--primary-color);"></i> Keahlian Teknologi & IT:</strong></p>
+                
+                <div class="skill-bar-container">
+                    <div class="skill-info"><span>HTML & CSS</span><span>90%</span></div>
+                    <div class="progress-bg"><div class="progress-fill" style="width: 90%;"></div></div>
+                </div>
+
+                <div class="skill-bar-container">
+                    <div class="skill-info"><span>JavaScript</span><span>80%</span></div>
+                    <div class="progress-bg"><div class="progress-fill" style="width: 80%;"></div></div>
+                </div>
+
+                <div class="skill-bar-container">
+                    <div class="skill-info"><span>Web Development (PHP/MySQL)</span><span>75%</span></div>
+                    <div class="progress-bg"><div class="progress-fill" style="width: 75%;"></div></div>
+                </div>
+
+                <div class="skill-bar-container">
+                    <div class="skill-info"><span>Multimedia & UI/UX Design</span><span>85%</span></div>
+                    <div class="progress-bg"><div class="progress-fill" style="width: 85%;"></div></div>
+                </div>
+
+                <hr style="border: none; border-top: 1px dashed #e6c5ce; margin: 25px 0;">
+                <p style="margin-bottom: 15px; color: #666;"><strong><i class="fas fa-star" style="color: var(--primary-color);"></i> Bakat & Keterampilan Lain:</strong></p>
+                
+                <div class="skill-bar-container">
+                    <div class="skill-info"><span><i class="fas fa-cut"></i> Menjahit & Fashion Crafting</span><span>85%</span></div>
+                    <div class="progress-bg"><div class="progress-fill" style="width: 85%; background-color: #e1708d;"></div></div>
+                </div>
+
+            </div>
+            <div class="btn-container">
+                <button class="btn" onclick="prevSection()">🡠 Sebelumnya</button>
+                <button class="btn" onclick="nextSection()">Seterusnya ➔</button>
+            </div>
+        </section>
+
+        <section id="sec-4">
+            <h2>Karya & Project</h2>
+            <div class="card">
+                <h3><i class="fas fa-book-open" style="color: var(--primary-color);"></i> 1. Arsip Digital: Bumi Hikayat</h3>
+                <p>Mengembangkan antarmuka interaktif perpustakaan sinematik digital untuk menjelajahi cerita mitos dan geologi Nusantara. Dilengkapi dengan fitur pemetaan (peta jejak geografis), pemutar audio narasi, dan kuis wawasan interaktif.</p>
+                <a href="index.html" target="_blank" class="btn btn-link"><i class="fas fa-external-link-alt"></i> Buka Web Bumi Hikayat</a>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-shopping-cart" style="color: var(--primary-color);"></i> 2. E-Commerce: Fitsa Store</h3>
+                <p>Membangun platform toko online pakaian cewek (Fitsa Store) yang responsif dengan katalog produk terkini. Dilengkapi dengan sistem penghitungan keranjang belanja otomatis (penjumlahan harga item).</p>
+                <a href="fitsa butik.html" target="_blank" class="btn btn-link"><i class="fas fa-external-link-alt"></i> Buka Web Fitsa Store</a>
+            </div>
+            <div class="btn-container">
+                <button class="btn" onclick="prevSection()">🡠 Sebelumnya</button>
+                <button class="btn" onclick="nextSection()">Seterusnya ➔</button>
+            </div>
+        </section>
+
+        <section id="sec-5">
+            <h2>Kontak</h2>
+            <div class="card" style="text-align: left; padding-left: 10%;">
+                <p style="text-align: center; margin-bottom: 25px; font-size: 1.1em;">Tertarik untuk berkolaborasi? Klik tautan di bawah untuk menghubungi saya secara langsung.</p>
+                
+                <p class="contact-item">
+                    <i class="fas fa-envelope" style="color:#D44638; width: 25px;"></i> 
+                    <strong>Email:</strong> 
+                    <a href="mailto:fitrahululfa21072006@gmail.com" class="contact-link">fitrahululfa21072006@gmail.com</a>
+                </p>
+                <p class="contact-item">
+                    <i class="fab fa-whatsapp" style="color:#25D366; width: 25px;"></i> 
+                    <strong>WhatsApp:</strong> 
+                    <a href="https://wa.me/6282299384745" target="_blank" class="contact-link">+62 82299384745</a>
+                </p>
+                <p class="contact-item">
+                    <i class="fab fa-instagram" style="color:#E1306C; width: 25px;"></i> 
+                    <strong>Instagram:</strong> 
+                    <a href="https://instagram.com/Fitrahululfaaaaa" target="_blank" class="contact-link">@Fitrahululfaaaaa</a>
+                </p>
+                <p class="contact-item">
+                    <i class="fab fa-tiktok" style="color:#000000; width: 25px;"></i> 
+                    <strong>Tiktok:</strong> 
+                    <a href="https://tiktok.com/@fitrahululfaaaaa" target="_blank" class="contact-link">@fitrahululfaaaaa</a>
+                </p>
+            </div>
+            <div class="btn-container">
+                <button class="btn" onclick="prevSection()">🡠 Sebelumnya</button>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Fitrahul Ulfa.</p>
+    </footer>
+
+    <script>
+        let currentIndex = 0;
+        const totalSections = 6;
+
+        function updateView() {
+            // Sembunyikan semua section
+            for (let i = 0; i < totalSections; i++) {
+                document.getElementById('sec-' + i).classList.remove('active-section');
+                document.getElementsByClassName('nav-btn')[i].classList.remove('active-nav');
+            }
+            // Paparkan section yang aktif sahaja
+            document.getElementById('sec-' + currentIndex).classList.add('active-section');
+            document.getElementsByClassName('nav-btn')[currentIndex].classList.add('active-nav');
+        }
+
+        function nextSection() {
+            if (currentIndex < totalSections - 1) {
+                currentIndex++;
+                updateView();
+            }
+        }
+
+        function prevSection() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateView();
+            }
+        }
+
+        function goToSection(index) {
+            currentIndex = index;
+            updateView();
+        }
+    </script>
+</body>
+</html>
